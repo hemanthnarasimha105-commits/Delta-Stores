@@ -1,0 +1,5 @@
+package com.mvc.mystore.controller;
+
+public class ProductController {
+
+}

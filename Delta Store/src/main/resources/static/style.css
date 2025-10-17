@@ -1,0 +1,14 @@
+/* Basic theme + animations */
+body { background: #f6f9f6; font-family: Arial, sans-serif; }
+.navbar-custom { background: linear-gradient(90deg, #2e7d32, #66bb6a); padding: .6rem 0; }
+.navbar-custom .nav-link, .navbar-custom .navbar-brand { color: #fff !important; }
+
+.card-product { transition: transform 300ms ease, box-shadow 300ms ease; border-radius: 12px; }
+.card-product:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+
+.table thead { background: #66bb6a; color: #fff; }
+.success-alert { margin-top: 12px; }
+
+.footer { text-align:center; padding:18px; color:#666; margin-top:30px; }
+.btn-animated { transition: transform 200ms; }
+.btn-animated:hover { transform: translateY(-3px); }

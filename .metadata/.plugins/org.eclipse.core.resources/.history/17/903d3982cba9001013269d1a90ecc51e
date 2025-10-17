@@ -1,0 +1,81 @@
+package com.mvc.mystore.controller;
+
+import com.mvc.mystore.model.Product;
+import com.mvc.mystore.service.ProductService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Controller
+public class ProductController {
+
+    @Autowired
+    private ProductService service;
+
+    // Home -> product list
+    @GetMapping({"/", "/list"})
+    public String listProducts(@RequestParam(value = "keyword", required = false) String keyword, Model model) {
+        List<Product> products = service.search(keyword);
+        model.addAttribute("products", products);
+        model.addAttribute("keyword", keyword);
+        return "index";
+    }
+
+    // show add form
+    @GetMapping("/add")
+    public String addForm(Model model) {
+        model.addAttribute("product", new Product());
+        return "add-product";
+    }
+
+    // save product (add/edit)
+    @PostMapping("/save")
+    public String saveProduct(@ModelAttribute Product product, RedirectAttributes redirect) {
+        if (product.getCreatedAt() == null) {
+            product.setCreatedAt(LocalDate.now());
+        }
+        // Save - computed fields are transient so calculated on getters for view
+        service.save(product);
+        redirect.addFlashAttribute("success", "Product saved successfully.");
+        return "redirect:/list";
+    }
+
+    // edit
+    @GetMapping("/edit/{id}")
+    public String edit(@PathVariable Long id, Model model) {
+        Product p = service.getById(id);
+        model.addAttribute("product", p != null ? p : new Product());
+        return "add-product";
+    }
+
+    // delete
+    @GetMapping("/delete/{id}")
+    public String delete(@PathVariable Long id, RedirectAttributes redirect) {
+        service.delete(id);
+        redirect.addFlashAttribute("success", "Product deleted.");
+        return "redirect:/list";
+    }
+
+    // about
+    @GetMapping("/about")
+    public String about() { return "about"; }
+
+    // contact (GET)
+    @GetMapping("/contact")
+    public String contact() { return "contact"; }
+
+    // contact (POST) - simple message echo
+    @PostMapping("/contact")
+    public String handleContact(@RequestParam String name,
+                                @RequestParam String email,
+                                @RequestParam String message,
+                                Model model) {
+        model.addAttribute("msg", "Thanks " + name + ", we received your message.");
+        return "contact";
+    }
+}

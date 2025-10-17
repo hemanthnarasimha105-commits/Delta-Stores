@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Delete resource &apos;singpagesigin&apos;" deleteContents="false" description="Delete resource &apos;singpagesigin&apos;" element1="/singpagesigin" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1760622609114"/>
+</session>

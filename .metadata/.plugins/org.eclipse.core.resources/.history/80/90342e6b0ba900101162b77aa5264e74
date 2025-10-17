@@ -1,0 +1,5 @@
+package com.mvc.mystore.model;
+
+public class Product {
+
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Products - MyStore</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand" href="/">MyStore</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+       <!---   <li class="nav-item"><a class="nav-link" href="/list">Products List</a></li>-->
+         <!---- <li class="nav-item"><a class="nav-link" href="/add">Add Product</a></li>-->
+          <li class="nav-item"><a class="nav-link" href="/contact">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="/about">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <h2 class="text-success">Products</h2>
+
+    <div th:if="${success}" class="alert alert-success success-alert" th:text="${success}"></div>
+
+    <form class="d-flex mb-3" method="get" th:action="@{/list}">
+      <input class="form-control me-2" name="keyword" type="search" placeholder="Search by Name or ID"
+             th:value="${keyword}">
+      <button class="btn btn-light btn-animated" type="submit">Search</button>
+      <a href="/add" class="btn btn-success ms-2 btn-animated">Add Product</a>
+      <!-- Products List button -->
+   <a href="/list" class="btn btn-outline-light ms-2 btn-animated">Products List</a>
+    </form>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle text-center">
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Price</th><th>10% Discount</th><th>18% Tax</th><th>Net Amount</th>
+            <th>Brand</th><th>Quantity</th><th>Created At</th><th>Created By</th><th>Image</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="p : ${products}">
+            <td th:text="${p.id}">1</td>
+            <td th:text="${p.name}">Name</td>
+            <td th:text="${p.totalPrice}">100.0</td>
+            <td th:text="${p.discount}">10.0</td>
+            <td th:text="${p.tax}">16.2</td>
+            <td th:text="${p.netAmount}">106.2</td>
+            <td th:text="${p.brand}">Brand</td>
+            <td th:text="${p.category}">Category</td>
+            <td th:text="${p.createdAt}">2025-10-14</td>
+            <td th:text="${p.createdBy}">Creator</td>
+            <td>
+              <img th:if="${p.imageUrl!=null}" th:src="${p.imageUrl}" style="width:60px;height:60px;object-fit:cover;border-radius:6px;">
+              <span th:if="${p.imageUrl==null}">—</span>
+            </td>
+            <td>
+              <a th:href="@{'/edit/' + ${p.id}}" class="btn btn-primary btn-sm">Edit</a>
+              <a th:href="@{'/delete/' + ${p.id}}" class="btn btn-danger btn-sm" onclick="return confirm('Delete?')">Delete</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Animated product cards -->
+    <h4 class="mt-5 mb-3">Featured / Animated Products</h4>
+    <div class="row g-4">
+      <div class="col-md-3" th:each="p : ${products}">
+        <div class="card card-product">
+          <img th:if="${p.imageUrl!=null}" th:src="${p.imageUrl}" class="card-img-top" style="height:180px;object-fit:cover;">
+          <div class="card-body text-center">
+            <h5 class="card-title" th:text="${p.name}">Product</h5>
+            <p class="card-text">₹<span th:text="${p.netAmount}">0</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    © 2025 MyStore. All Rights Reserved.
+  </footer>
+</body>
+</html>

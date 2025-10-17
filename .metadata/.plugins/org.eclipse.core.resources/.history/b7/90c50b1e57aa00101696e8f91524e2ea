@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Products - MyStore</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* Navbar */
+    .navbar-custom {
+      background: linear-gradient(135deg, #198754, #20c997);
+      padding: 0.8rem 1rem;
+    }
+    .navbar-custom .navbar-brand {
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+    .navbar-custom .nav-link {
+      color: #f8f9fa;
+      margin-left: 15px;
+      transition: color 0.3s;
+    }
+    .navbar-custom .nav-link:hover {
+      color: #ffe57f;
+    }
+
+    /* Buttons */
+    .btn-animated {
+      transition: all 0.3s ease-in-out;
+    }
+    .btn-animated:hover {
+      transform: scale(1.05);
+    }
+
+    /* Table */
+    table th {
+      background-color: #198754;
+      color: white;
+      font-weight: 600;
+    }
+    table td, table th {
+      vertical-align: middle;
+    }
+
+    /* Cards */
+    .card-product {
+      border: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-radius: 10px;
+    }
+    .card-product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    }
+    .card-product .card-body {
+      background-color: #f8f9fa;
+      border-radius: 0 0 10px 10px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 50px;
+      text-align: center;
+      background: #198754;
+      color: #fff;
+      padding: 15px;
+      font-size: 14px;
+    }
+
+    /* Alert animation */
+    .success-alert {
+      animation: fadeIn 0.6s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+
+<body style="background-color:#f2f6f7;">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="/">MyStore</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon text-white"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="/contact">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="/about">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main container -->
+  <div class="container mt-4">
+    <h2 class="text-success mb-4 text-center">Products</h2>
+
+    <!-- Success message -->
+    <div th:if="${success}" class="alert alert-success success-alert text-center fw-semibold shadow-sm" th:text="${success}"></div>
+
+    <!-- Search & Actions -->
+    <form class="d-flex justify-content-center mb-4" method="get" th:action="@{/list}">
+      <input class="form-control me-2 w-50 shadow-sm" name="keyword" type="search" placeholder="Search by Name or ID"
+             th:value="${keyword}">
+      <button class="btn btn-success btn-animated shadow-sm" type="submit">Search</button>
+      <a href="/add" class="btn btn-primary ms-2 btn-animated shadow-sm">Add Product</a>
+      <a href="/list" class="btn btn-outline-secondary ms-2 btn-animated shadow-sm">All Products</a>
+    </form>
+
+    <!-- Products Table -->
+    <div class="table-responsive shadow-sm bg-white rounded">
+      <table class="table table-bordered align-middle text-center mb-0">
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Price</th><th>10% Discount</th><th>18% Tax</th><th>Net Amount</th>
+            <th>Brand</th><th>Quantity</th><th>Created At</th><th>Created By</th><th>Image</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="p : ${products}">
+            <td th:text="${p.id}">1</td>
+            <td th:text="${p.name}">Sample</td>
+            <td th:text="${p.totalPrice}">100.0</td>
+            <td th:text="${p.discount}">10</td>
+            <td th:text="${p.tax}">16.2</td>
+            <td th:text="${p.netAmount}">106.2</td>
+            <td th:text="${p.brand}">Brand</td>
+            <td th:text="${p.quantity}">10</td>
+            <td th:text="${p.createdAt}">2025-10-14</td>
+            <td th:text="${p.createdBy}">Admin</td>
+            <td>
+              <img th:if="${p.imageUrl!=null}" th:src="${p.imageUrl}"
+                   style="width:60px;height:60px;object-fit:cover;border-radius:6px;">
+              <span th:if="${p.imageUrl==null}">—</span>
+            </td>
+            <td>
+              <a th:href="@{'/edit/' + ${p.id}}" class="btn btn-sm btn-warning me-1">Edit</a>
+              <a th:href="@{'/delete/' + ${p.id}}" class="btn btn-sm btn-danger"
+                 onclick="return confirm('Are you sure to delete this product?')">Delete</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Featured Products -->
+    <h4 class="mt-5 mb-3 text-center text-primary fw-bold">Featured / Animated Products</h4>
+    <div class="row g-4 justify-content-center">
+      <div class="col-sm-6 col-md-4 col-lg-3" th:each="p : ${products}">
+        <div class="card card-product h-100">
+          <img th:if="${p.imageUrl!=null}" th:src="${p.imageUrl}" class="card-img-top" style="height:180px;object-fit:cover;border-radius:10px 10px 0 0;">
+          <div class="card-body text-center">
+            <h5 class="card-title text-success" th:text="${p.name}">Product</h5>
+            <p class="card-text text-muted mb-0">₹<span th:text="${p.netAmount}">0</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    © 2025 MyStore. All Rights Reserved.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

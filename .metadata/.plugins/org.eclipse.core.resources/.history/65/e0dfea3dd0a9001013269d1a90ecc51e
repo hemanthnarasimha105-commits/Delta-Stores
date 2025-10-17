@@ -1,0 +1,5 @@
+package com.mvc.mystore.config;
+
+public class WebConfig {
+
+}

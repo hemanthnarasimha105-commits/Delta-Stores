@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us - MyStore</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #f0f7f4, #d9f8ff);
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar-custom {
+    background: linear-gradient(90deg, #198754, #157347);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+    .navbar-custom .navbar-brand {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.7rem;
+    }
+    .navbar-custom .nav-link {
+      color: #f8f9fa;
+      font-weight: 500;
+      margin-left: 20px;
+      transition: all 0.3s;
+    }
+    .navbar-custom .nav-link:hover {
+      color: #fff;
+      text-shadow: 0 0 6px #ffe57f;
+    }
+
+    /* Card-like content section */
+    .about-section {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    .about-section:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .about-section h1 {
+      color: #198754;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .about-section p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 60px;
+      text-align: center;
+      background: linear-gradient(90deg, #198754, #28a745);
+      color: #fff;
+      padding: 18px;
+      font-size: 0.95rem;
+      box-shadow: 0 -3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Fade-in animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in {
+      animation: fadeIn 0.8s ease-in-out;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand" href="/">MyStore</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon text-white"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="/list">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="/add">Add Product</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- About Section -->
+  <div class="container mt-5 mb-5">
+    <div class="about-section fade-in">
+      <h1>About <span style="color:#0b705a;">MyStore</span></h1>
+      <p>Welcome to <strong>MyStore</strong> — a modern product management platform built using 
+        <strong>Spring Boot</strong>, <strong>Thymeleaf</strong>, and <strong>MySQL</strong>.</p>
+
+      <p>Our goal is to provide a simple yet elegant interface for managing your products efficiently. 
+        From product creation to price calculation (including discounts and taxes), MyStore automates your workflow with accuracy and style.</p>
+
+ <!---- <p>This demo showcases a responsive UI built with <strong>Bootstrap 5</strong> — featuring dynamic data handling, 
+        product listing, image upload, and real-time calculations.</p>
+
+      <p>💚 Designed and developed with care by <strong>Hammond</strong>.</p>
+    </div>
+  </div>-->
+
+  <!-- Footer -->
+  <!--<footer class="footer">
+    © 2025 MyStore. Designed with 💚 by Hammond.
+  </footer>-->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

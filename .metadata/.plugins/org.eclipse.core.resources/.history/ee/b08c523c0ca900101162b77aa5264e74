@@ -1,0 +1,5 @@
+package com.mvc.mystore.repository;
+
+public interface ProductRepository {
+
+}
